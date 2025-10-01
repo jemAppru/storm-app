@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <div
+      style="
+        background-color: #000;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1080px;
+        height: 1920px;
+      "
+    ></div>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Bauer Media Outdoor Add Names</title>
+
+    <style>
+      @keyframes fade {
+        0% {
+          opacity: 0;
+        }
+
+        100% {
+          opacity: 1;
+        }
+      }
+
+      @-webkit-keyframes fade {
+        0% {
+          opacity: 0;
+        }
+
+        100% {
+          opacity: 1;
+        }
+      }
+
+      body,
+      body * {
+        vertical-align: baseline;
+        border: 0 none;
+        outline: 0;
+        padding: 0;
+        margin: 0;
+      }
+
+      .animatemain {
+        animation: fade;
+        animation-duration: 0.2s;
+        animation-fill-mode: forwards;
+        -webkit-animation: fade;
+        -webkit-animation-duration: 0.2s;
+        -webkit-animation-fill-mode: forwards;
+      }
+
+      /* helper class */
+      .op0 {
+        opacity: 0;
+      }
+
+      /* helper class */
+      .op1 {
+        opacity: 1;
+      }
+
+      @font-face {
+        font-family: "proxi";
+        src: url("./ProximaNovaAltLight.otf") format("truetype");
+      }
+
+      .picture {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1080px;
+        height: 1920px;
+        background-repeat: no-repeat;
+        background-size: contain;
+        background-position: center center;
+        z-index: 10;
+      }
+
+      .overlay {
+        z-index: 1;
+        position: absolute;
+      }
+
+      #container {
+        position: absolute;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        box-sizing: border-box;
+        z-index: 1;
+      }
+
+      #fallback {
+        opacity: 1;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1080px;
+        height: 1920px;
+        background-repeat: no-repeat;
+        background-size: contain;
+        background-position: center center;
+      }
+      .dynamicText1 {
+        font-family: proxi;
+        color: white;
+        font-size: 55pt;
+        position: relative;
+        font-weight: bold;
+        top: 405px;
+        left: 5%;
+        margin: 25px;
+      
+      }
+      
+    </style>
+  </head>
+
+  <body>
+    <div id="container">
+      <img  id = "picture"/>
+      <img src="fallback.jpg" id="fallback" />
+
+      
+     
+    </div>
+    <script>
+       let jpgName = "/welcome.jpg?cb=/";
+    let image ="http://localhost:8080/livedata/gsq"+jpgName+ Date.now();;
+    const picture = document.createElement("img");
+    picture.setAttribute("class", "overlay op0 animatemain");
+    picture.src = image;
+    document.getElementById("container").appendChild(picture);
+    </script>
+    <script src="http://localhost:8080/livedata/gsq/scriptv1.js"></script>
+    
+  </body>
+</html>
